@@ -2,11 +2,10 @@ package ru.otus.java.basic.homeworks;
 
 public class Homework3 {
     static void main(String[] args) {
-        int[][] arr2d = {{1, 1, -5, 1}, {-10, -1, 1, 3}, {9, 4, 1, 20}};
-        char[][] arr = new char[5][5];
+        int[][] arr2d = {{1, 1, -5, 1}, {-1, 2, 5, 3}, {9, 4, 1, 20}, {4, 5, 9, 1}};
         System.out.println(sumOfPositiveElements(arr2d));
         printingASquare(6);
-        zeroingDiagonals(arr);
+        zeroingDiagonals(arr2d);
         System.out.println(findMax(arr2d));
         System.out.println(sumElementsSecondRow(arr2d));
     }
@@ -32,40 +31,22 @@ public class Homework3 {
         }
     }
 
-    static void zeroingDiagonals(char[][] arr) {
-        int size = 5;
-        char[][] array = new char[size][size];
-        for (int i = 0; i < array.length; i++) {
-            for (int j = 0; j < array[i].length; j++) {
-                array[i][j] = '.';
-            }
-        }
-        for (int i = 0; i < array.length; i++) {
-            for (int j = 0; j < array[i].length; j++) {
+    static void zeroingDiagonals(int[][] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr[i].length; j++) {
                 if (i == j) {
-                    array[i][j] = '0';
+                    arr[i][j] = 0;
                 }
             }
         }
-        advancedPrint2DArray(array);
-    }
-
-
-    public static void advancedPrint2DArray(char[][] array) {
-        System.out.print("* ");
-        for (int i = 0; i < array[0].length; i++) {
-            System.out.print(i + " ");
-        }
-        System.out.println();
-        for (int i = 0; i < array.length; i++) {
-            System.out.print(i + " ");
-            for (int j = 0; j < array[i].length; j++) {
-                System.out.print(array[i][j] + " ");
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr[i].length; j++) {
+                System.out.print(arr[i][j] + " ");
             }
             System.out.println();
         }
-        System.out.println();
     }
+
 
     static int findMax(int[][] array) {
         int maxElement = array[0][0];
@@ -90,5 +71,3 @@ public class Homework3 {
         return sum;
     }
 }
-
-
